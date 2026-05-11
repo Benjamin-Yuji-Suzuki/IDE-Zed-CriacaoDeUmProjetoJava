@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# javaproj nobuild <nome> — Cria projeto Java igual ao VS Code (no build tools)
+
+set -e
+
+COMMAND="${1:-}"
+PROJECT_NAME="${2:-}"
+
+if [[ "$COMMAND" != "nobuild" || -z "$PROJECT_NAME" ]]; then
+  echo "Uso: javaproj nobuild <nome-do-projeto>"
+  exit 1
+fi
+
+if [[ -d "$PROJECT_NAME" ]]; then
+  echo "Erro: pasta '$PROJECT_NAME' já existe."
+  exit 1
+fi
+
+mkdir -p "$PROJECT_NAME/src"
+mkdir -p "$PROJECT_NAME/lib"
+
+printf 'public class App {\n    public static void main(String[] args) throws Exception {\n        System.out.println("Hello, World!");\n    }\n}\n' > "$PROJECT_NAME/src/App.java"
+
+printf '## Getting Started\n\nWelcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.\n\n## Folder Structure\n\nThe workspace contains two folders by default, where:\n\n- `src`: the folder to maintain sources\n- `lib`: the folder to maintain dependencies\n\nMeanwhile, the compiled output files will be generated in the `bin` folder by default.\n\n> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.\n\n## Dependency Management\n\nThe `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).\n' > "$PROJECT_NAME/README.md"
+
+echo "Projeto '$PROJECT_NAME' criado."
+echo ""
+echo "  cd $PROJECT_NAME"
+echo "  javac -d bin src/App.java"
+echo "  java -cp bin App"
